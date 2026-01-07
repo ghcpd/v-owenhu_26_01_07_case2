@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "total_vulnerabilities": 9,
+    "critical": 3,
+    "high": 3,
+    "medium": 2,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [7],
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "Removed hardcoded AWS credentials. S3 uploads now require the AWS_S3_BUCKET environment variable and use boto3 when available.",
+      "fix_explanation": "Hardcoded AWS access keys expose credentials in source control (secret in code). Severity: High. Fix: Removed the credential constant and switched to environment-driven configuration; upload uses boto3 when available and performs a dry-run if no bucket is configured."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [9,10,11],
+      "original": "def upload_backup(file_path):\n    cmd = f\"aws s3 cp {file_path} s3://my-bucket/\"\n    subprocess.run(cmd, shell=True)",
+      "updated": "def upload_backup(file_path): uses boto3 to upload when AWS_S3_BUCKET is set; otherwise performs a safe dry-run. No shell commands or subprocess calls are used.",
+      "fix_explanation": "Use of subprocess.run with shell=True and direct string interpolation allows command injection (critical). Severity: Critical. Fix: Removed shell invocation and replaced with boto3 upload_file; when boto3 or bucket are not available the function performs a safe dry-run and returns a descriptive status."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [13,14,15],
+      "original": "def load_user_profile(profile_path):\n    with open(profile_path, \"rb\") as f:\n        return pickle.load(f)",
+      "updated": "def load_user_profile(profile_path): opens the file in text mode and uses json.load to parse the profile, raising FileNotFoundError if missing.",
+      "fix_explanation": "Using pickle.load on untrusted files allows arbitrary code execution via deserialization (critical). Severity: Critical. Fix: Replaced pickle deserialization with JSON parsing which is safe for structured data and avoids executing arbitrary code."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [17,18,19,20],
+      "original": "def get_user(email):\n    conn = sqlite3.connect(\"users.db\")\n    query = f\"SELECT * FROM users WHERE email = '{email}'\"\n    return conn.execute(query).fetchone()",
+      "updated": "def get_user(email): uses a parameterized query ("SELECT * FROM users WHERE email = ?") and closes the connection in a finally block.",
+      "fix_explanation": "Building SQL queries with f-strings introduces SQL injection (high). Additionally, the connection was not closed (resource leak, low). Severity: High (injection) + Low (resource handling). Fix: Use parameterized queries to prevent SQL injection and ensure the connection is closed in a finally block."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [22,23],
+      "original": "def fetch_internal_data(url):\n    return requests.get(url).text",
+      "updated": "def fetch_internal_data(url): validates scheme, rejects private IPs, and requires ALLOW_OUTBOUND_REQUESTS=\"1\" before making requests; uses a short timeout and raises on HTTP errors.",
+      "fix_explanation": "Unvalidated outgoing requests can be abused for SSRF and can reach internal services (medium). Severity: Medium. Fix: Added URL parsing and hostname resolution to reject private IP ranges, require an explicit environment flag to allow outbound requests, and use timeout and raise_for_status to handle failures."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [25,26],
+      "original": "def run_admin_task(task):\n    return eval(task)",
+      "updated": "def run_admin_task(task): uses a whitelisted mapping of allowed admin tasks and raises PermissionError for anything else.",
+      "fix_explanation": "Using eval on user-supplied input allows arbitrary code execution (critical). Severity: Critical. Fix: Remove eval and implement a whitelist of allowed admin tasks with explicit handlers."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [28,29],
+      "original": "def log_error(error, token):\n    print(f\"Error occurred: {error}, token={token}\")",
+      "updated": "def log_error(error, token=None): uses the logging module and masks tokens so secrets are not written in logs.",
+      "fix_explanation": "Printing tokens leaks sensitive information to logs/console (medium). Severity: Medium. Fix: Use the logging framework and mask tokens (only show last 4 characters) to avoid leaking secrets."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [31,32],
+      "original": "def get_payment_token():\n    return \"sk_test_51N123456789SECRET\"",
+      "updated": "def get_payment_token(): reads PAYMENT_TOKEN from the environment and raises if not configured.",
+      "fix_explanation": "Hardcoded payment API keys in source code expose secrets and are a compliance risk (high). Severity: High. Fix: Remove hardcoded token and require PAYMENT_TOKEN to be provided via environment variables or secure secret management."
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [17,18,19,20],
+      "original": "(same SQL block above)",
+      "updated": "Ensured the SQLite connection is always closed in a finally block.",
+      "fix_explanation": "The original code left the SQLite connection open which can cause resource leaks (low). Severity: Low. Fix: Close the connection in a finally block to ensure resources are released."
+    }
+  ]
+}

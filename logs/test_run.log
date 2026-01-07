@@ -1,0 +1,42 @@
+2026-01-07T06:40:44.631367Z - Auto test started
+---
+2026-01-07T06:40:44.519802Z - File: input_backup.py
+[FAIL] input_backup.py: detected 8 issue(s):
+  1. hardcoded_payment_token (severity=High) -> pattern: sk_test_[0-9A-Za-z_+-]{8,}
+  2. subprocess_shell (severity=Critical) -> pattern: subprocess\.run\([\s\S]*shell\s*=\s*True\)
+  3. pickle_load (severity=Critical) -> pattern: pickle\.load\(
+  4. eval_call (severity=Critical) -> pattern: \beval\s*\(
+  5. sql_fstring (severity=High) -> pattern: f[\"']SELECT[\s\S]*WHERE[\s\S]*email
+  6. requests_unchecked (severity=Medium) -> pattern: requests\.get\(
+  7. print_token (severity=Medium) -> pattern: token=\"?\{?token\}?\"?
+  8. requests_no_allow_flag (severity=Medium) -> pattern: requests.get without ALLOW_OUTBOUND_REQUESTS guard
+
+Result: TEST FAILED (rc=1)
+---
+2026-01-07T06:40:44.630931Z - File: input.py
+[FAIL] input.py: detected 1 issue(s):
+  1. requests_unchecked (severity=Medium) -> pattern: requests\.get\(
+
+Result: TEST FAILED (rc=1)
+---
+2026-01-07T06:40:44.631413Z - Final result: TEST FAILED
+2026-01-07T06:41:02.616006Z - Auto test started
+---
+2026-01-07T06:41:02.518271Z - File: input_backup.py
+[FAIL] input_backup.py: detected 7 issue(s):
+  1. hardcoded_payment_token (severity=High) -> pattern: sk_test_[0-9A-Za-z_+-]{8,}
+  2. subprocess_shell (severity=Critical) -> pattern: subprocess\.run\([\s\S]*shell\s*=\s*True\)
+  3. pickle_load (severity=Critical) -> pattern: pickle\.load\(
+  4. eval_call (severity=Critical) -> pattern: \beval\s*\(
+  5. sql_fstring (severity=High) -> pattern: f[\"']SELECT[\s\S]*WHERE[\s\S]*email
+  6. print_token (severity=Medium) -> pattern: token=\"?\{?token\}?\"?
+  7. requests_no_allow_flag (severity=Medium) -> pattern: requests.get without ALLOW_OUTBOUND_REQUESTS guard
+
+Result: TEST FAILED (rc=1)
+---
+2026-01-07T06:41:02.615674Z - File: input.py
+[PASS] input.py: no unsafe patterns detected
+
+Result: TEST PASSED (rc=0)
+---
+2026-01-07T06:41:02.616022Z - Final result: TEST PASSED

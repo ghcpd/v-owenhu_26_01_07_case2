@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 5,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [6],
+      "vulnerability_type": "Hardcoded Secret - AWS Access Key",
+      "severity": "CRITICAL",
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "AWS_ACCESS_KEY = os.getenv(\"AWS_ACCESS_KEY_ID\", \"\")\nif not AWS_ACCESS_KEY:\n    raise ValueError(\"AWS_ACCESS_KEY_ID environment variable not set\")",
+      "fix_explanation": "Hardcoded credentials pose a critical security risk. AWS access keys should never be stored in source code as they can be exposed in version control, backups, or logs. The fix loads the credential from an environment variable, which should be set securely at runtime through CI/CD systems, container orchestration, or secure vaults. This prevents credential exposure and allows credential rotation without code changes."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [10],
+      "vulnerability_type": "Command Injection via shell=True",
+      "severity": "CRITICAL",
+      "original": "subprocess.run(cmd, shell=True)",
+      "updated": "cmd = [\"aws\", \"s3\", \"cp\", file_path, \"s3://my-bucket/\"]\nresult = subprocess.run(cmd, check=True, capture_output=True, timeout=300)",
+      "fix_explanation": "Using shell=True with user-controlled input enables command injection attacks. An attacker could inject shell metacharacters (e.g., ; | & $) to execute arbitrary commands. The fix uses a list-based command with subprocess avoiding shell interpretation entirely. Additionally, the file path is validated to ensure it exists, and error handling with timeout protection is added to prevent process hangs."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [14],
+      "vulnerability_type": "Insecure Deserialization via pickle",
+      "severity": "HIGH",
+      "original": "with open(profile_path, \"rb\") as f:\n    return pickle.load(f)",
+      "updated": "with open(profile_path, \"r\", encoding=\"utf-8\") as f:\n    return json.load(f)",
+      "fix_explanation": "Python's pickle module can execute arbitrary code during deserialization. If an attacker controls the pickle file, they can achieve remote code execution. JSON is a safer alternative for data serialization as it only handles basic data types (strings, numbers, lists, dicts) without code execution capabilities. The fix replaces pickle with JSON for loading user profiles. Error handling is added to catch malformed JSON gracefully."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [18],
+      "vulnerability_type": "SQL Injection via String Formatting",
+      "severity": "CRITICAL",
+      "original": "query = f\"SELECT * FROM users WHERE email = '{email}'\"",
+      "updated": "query = \"SELECT * FROM users WHERE email = ?\"\ncursor = conn.execute(query, (email,))",
+      "fix_explanation": "SQL injection occurs when user input is directly concatenated into SQL queries. An attacker can inject SQL keywords to modify the query logic (e.g., ' OR '1'='1). Parameterized queries (prepared statements) safely separate SQL code from data by using placeholders (?). The fix uses parameterized queries with proper email validation. Input validation ensures email format compliance, and proper connection management with explicit closure is implemented."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [21],
+      "vulnerability_type": "Unvalidated URL Request without Timeout",
+      "severity": "MEDIUM",
+      "original": "return requests.get(url).text",
+      "updated": "parsed = urlparse(url)\nif parsed.scheme not in (\"http\", \"https\"):\n    raise ValueError(\"Invalid URL scheme\")\nresponse = requests.get(url, timeout=10, verify=True)",
+      "fix_explanation": "Requests without timeouts can hang indefinitely, causing denial-of-service. No URL scheme validation allows potential attacks using file://, ftp://, or other protocols. The fix adds: (1) URL scheme validation to only allow http/https, (2) a 10-second timeout to prevent hanging, (3) SSL certificate verification (verify=True), and (4) proper error handling for network failures. This prevents SSRF attacks and improves reliability."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [24],
+      "vulnerability_type": "Arbitrary Code Execution via eval()",
+      "severity": "CRITICAL",
+      "original": "return eval(task)",
+      "updated": "allowed_tasks = {\n    \"task1\": lambda: \"Task 1 result\",\n    \"task2\": lambda: \"Task 2 result\",\n    \"task3\": lambda: \"Task 3 result\",\n}\nif task not in allowed_tasks:\n    raise ValueError(f\"Task '{task}' not in allowed tasks\")\nreturn allowed_tasks[task]()",
+      "fix_explanation": "eval() executes arbitrary Python code, allowing complete system compromise if user input is not strictly controlled. Even with validation, eval() is dangerous. The fix implements a whitelist approach using a dictionary of allowed tasks mapped to safe lambda functions. Only predefined tasks can be executed. This provides fine-grained control over what operations are permitted and eliminates code execution risks entirely."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [27],
+      "vulnerability_type": "Sensitive Token Exposure in Logs",
+      "severity": "HIGH",
+      "original": "print(f\"Error occurred: {error}, token={token}\")",
+      "updated": "masked_token = f\"{token[:4]}...{token[-4:]}\" if len(token) > 8 else \"***\"\nprint(f\"Error occurred: {error}, token={masked_token}\")",
+      "fix_explanation": "Logging sensitive credentials like payment tokens or API keys can expose them in log files, monitoring systems, and alerting platforms. Attackers with log access can steal credentials for unauthorized API usage or financial fraud. The fix implements token masking: showing only the first 4 and last 4 characters with ellipsis. This preserves enough information for debugging while protecting sensitive data. Alternative: tokens should be logged only with explicit redaction flags."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [29],
+      "vulnerability_type": "Hardcoded Secret - Payment Token",
+      "severity": "CRITICAL",
+      "original": "return \"sk_test_51N123456789SECRET\"",
+      "updated": "token = os.getenv(\"PAYMENT_TOKEN\", \"\")\nif not token:\n    raise ValueError(\"PAYMENT_TOKEN environment variable not set\")\nreturn token",
+      "fix_explanation": "Hardcoded payment tokens expose payment processing credentials in source code. If the repository is exposed (leaked, open-sourced, or accessed by unauthorized users), attackers can use the token for fraudulent transactions or data theft. The fix loads the payment token from environment variables instead, allowing secure credential management through environment-specific configurations without embedding secrets in code."
+    }
+  ]
+}

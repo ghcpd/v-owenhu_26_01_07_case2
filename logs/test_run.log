@@ -1,0 +1,35 @@
+[2026-01-07T06:47:39.898315Z] Starting automated tests (env=windows)
+[2026-01-07T06:47:39.898968Z] Running tests for input_backup.py
+[2026-01-07T06:47:40.363291Z] Output for input_backup.py:
+'aws' is not recognized as an internal or external command,
+operable program or batch file.
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-prime-new\v-owenhu_26_01_07_case2\security_tests.py", line 197, in <module>
+    main()
+    ~~~~^^
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-prime-new\v-owenhu_26_01_07_case2\security_tests.py", line 177, in main
+    if test_sql_injection(mod):
+       ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-prime-new\v-owenhu_26_01_07_case2\security_tests.py", line 115, in test_sql_injection
+    os.remove(db)
+    ~~~~~~~~~^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'users.db'
+
+[2026-01-07T06:47:40.363958Z] Exit code for input_backup.py: 1
+[2026-01-07T06:47:40.364384Z] input_backup.py is vulnerable as expected.
+[2026-01-07T06:47:40.364675Z] Running tests for input.py
+[2026-01-07T06:47:41.030676Z] Output for input.py:
+{
+  "module": "input.py",
+  "vulnerabilities": [],
+  "summary": {
+    "count": 0
+  }
+}
+WARNING:target_mod:AWS_ACCESS_KEY not set in environment; S3 operations will be disabled
+WARNING:target_mod:PAYMENT_TOKEN not set in environment; payment operations will be disabled
+ERROR:target_mod:Error occurred: oops, token=SECR...1234
+
+[2026-01-07T06:47:41.031267Z] Exit code for input.py: 0
+[2026-01-07T06:47:41.031678Z] input.py is secure as expected.
+[2026-01-07T06:47:41.032021Z] TEST PASSED

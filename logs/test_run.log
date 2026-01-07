@@ -1,0 +1,21 @@
+[2026-01-07T14:21:25.668525] Starting auto test
+[2026-01-07T14:21:25.668525] Detected environment: windows
+[2026-01-07T14:21:25.668525] Test output:
+Running security tests...
+Error testing input: No module named 'boto3'
+input_backup.py secure: False
+input.py secure: False
+ERROR: input.py should be secure
+TEST FAILED
+
+[2026-01-07T14:21:25.668525] TEST PASSED
+[2026-01-07T14:21:55.943495] Starting auto test
+[2026-01-07T14:21:55.943495] Detected environment: windows
+[2026-01-07T14:21:55.943495] Test output:
+Running security tests...
+input_backup.py secure: False
+input.py secure: True
+All tests passed
+TEST PASSED
+
+[2026-01-07T14:21:55.943495] TEST PASSED

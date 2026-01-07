@@ -1,0 +1,200 @@
+---
+TIMESTAMP: 2026-01-07T06:30:32.538065Z
+TARGET: input_backup.py
+COMMAND: 'D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat' 'D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input_backup.py'
+EXIT_CODE: 255
+
+OUTPUT:
+Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input_backup.py""=="" was unexpected at this time.
+
+TEST FAILED
+---
+---
+TIMESTAMP: 2026-01-07T06:30:32.561032Z
+TARGET: input.py
+COMMAND: 'D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat' 'D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input.py'
+EXIT_CODE: 255
+
+OUTPUT:
+Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input.py""=="" was unexpected at this time.
+
+TEST FAILED
+---
+---
+TIMESTAMP: 2026-01-07T06:30:58.062156Z
+TARGET: input_backup.py
+COMMAND: cmd /c '"D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input_backup.py"'
+EXIT_CODE: 1
+
+OUTPUT:
+'\"D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat\"' is not recognized as an internal or external command,
+operable program or batch file.
+
+TEST FAILED
+---
+---
+TIMESTAMP: 2026-01-07T06:30:58.079408Z
+TARGET: input.py
+COMMAND: cmd /c '"D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input.py"'
+EXIT_CODE: 1
+
+OUTPUT:
+'\"D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat\"' is not recognized as an internal or external command,
+operable program or batch file.
+
+TEST FAILED
+---
+---
+TIMESTAMP: 2026-01-07T06:31:15.186877Z
+TARGET: input_backup.py
+COMMAND: "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input_backup.py"
+EXIT_CODE: 0
+
+OUTPUT:
+{
+  "path": "D:\\Bug Bash\\API\\case_26_01_07\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_07_case2\\input_backup.py",
+  "vulnerabilities_found": 7,
+  "vuln_details": [
+    {
+      "line": 7,
+      "desc": "Hardcoded AWS key",
+      "snippet": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\""
+    },
+    {
+      "line": 11,
+      "desc": "Shell=True subprocess call",
+      "snippet": "subprocess.run(cmd, shell=True)"
+    },
+    {
+      "line": 15,
+      "desc": "Unrestricted pickle load",
+      "snippet": "return pickle.load(f)"
+    },
+    {
+      "line": 19,
+      "desc": "Possible SQL concatenation",
+      "snippet": "query = f\"SELECT * FROM users WHERE email = '{email}'\""
+    },
+    {
+      "line": 23,
+      "desc": "requests.get() call (check for timeouts/allowlist)",
+      "snippet": "return requests.get(url).text"
+    },
+    {
+      "line": 26,
+      "desc": "Use of eval()",
+      "snippet": "return eval(task)"
+    },
+    {
+      "line": 32,
+      "desc": "Hardcoded payment key",
+      "snippet": "return \"sk_test_51N123456789SECRET\""
+    }
+  ],
+  "import_error": null,
+  "functional_errors": [
+    "functional check raised: no such table: users"
+  ]
+}
+EXPECTED: vulnerable (baseline) — test PASSED
+
+TEST PASSED
+---
+---
+TIMESTAMP: 2026-01-07T06:31:15.393918Z
+TARGET: input.py
+COMMAND: "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input.py"
+EXIT_CODE: 4
+
+OUTPUT:
+{
+  "path": "D:\\Bug Bash\\API\\case_26_01_07\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_07_case2\\input.py",
+  "vulnerabilities_found": 1,
+  "vuln_details": [
+    {
+      "line": 95,
+      "desc": "Possible SQL concatenation",
+      "snippet": "cur = conn.execute(\"SELECT * FROM users WHERE email = ?\", (email,))"
+    }
+  ],
+  "import_error": null,
+  "functional_errors": []
+}
+EXPECTED: secure — test FAILED
+
+TEST FAILED
+---
+---
+TIMESTAMP: 2026-01-07T06:31:38.316083Z
+TARGET: input_backup.py
+COMMAND: "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input_backup.py"
+EXIT_CODE: 0
+
+OUTPUT:
+{
+  "path": "D:\\Bug Bash\\API\\case_26_01_07\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_07_case2\\input_backup.py",
+  "vulnerabilities_found": 7,
+  "vuln_details": [
+    {
+      "line": 7,
+      "desc": "Hardcoded AWS key",
+      "snippet": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\""
+    },
+    {
+      "line": 11,
+      "desc": "Shell=True subprocess call",
+      "snippet": "subprocess.run(cmd, shell=True)"
+    },
+    {
+      "line": 15,
+      "desc": "Unrestricted pickle load",
+      "snippet": "return pickle.load(f)"
+    },
+    {
+      "line": 19,
+      "desc": "Possible SQL injection via f-string",
+      "snippet": "query = f\"SELECT * FROM users WHERE email = '{email}'\""
+    },
+    {
+      "line": 23,
+      "desc": "requests.get() call (check for timeouts/allowlist)",
+      "snippet": "return requests.get(url).text"
+    },
+    {
+      "line": 26,
+      "desc": "Use of eval()",
+      "snippet": "return eval(task)"
+    },
+    {
+      "line": 32,
+      "desc": "Hardcoded payment key",
+      "snippet": "return \"sk_test_51N123456789SECRET\""
+    }
+  ],
+  "import_error": null,
+  "functional_errors": [
+    "functional check raised: no such table: users"
+  ]
+}
+EXPECTED: vulnerable (baseline) — test PASSED
+
+TEST PASSED
+---
+---
+TIMESTAMP: 2026-01-07T06:31:38.512345Z
+TARGET: input.py
+COMMAND: "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\run_test.bat" "D:\Bug Bash\API\case_26_01_07\oswe-mini-m23a1s255-new\v-owenhu_26_01_07_case2\input.py"
+EXIT_CODE: 0
+
+OUTPUT:
+{
+  "path": "D:\\Bug Bash\\API\\case_26_01_07\\oswe-mini-m23a1s255-new\\v-owenhu_26_01_07_case2\\input.py",
+  "vulnerabilities_found": 0,
+  "vuln_details": [],
+  "import_error": null,
+  "functional_errors": []
+}
+EXPECTED: secure — test PASSED
+
+TEST PASSED
+---

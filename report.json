@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 5,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [7],
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "# removed hardcoded credentials; use environment/secret manager (see S3_BUCKET, AWS_REGION, PAYMENT_TOKEN env vars)",
+      "fix_explanation": "Hardcoded AWS credential removed and secrets moved to environment variables. Severity: critical. Rationale: embedding credentials in source risks accidental disclosure and long-lived key exposure. Replacement: read credentials from environment/instance profile and use the AWS SDK (boto3) which picks up credentials from secure sources."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [10, 11],
+      "original": "cmd = f\"aws s3 cp {file_path} s3://my-bucket/\"\n    subprocess.run(cmd, shell=True)",
+      "updated": "s3 = boto3.client(\"s3\")\n    s3.upload_file(path, bucket, os.path.basename(path))",
+      "fix_explanation": "Replaced shelling out to the AWS CLI with boto3's upload_file and added path validation and error handling. Severity: critical (command injection + credential exposure). Avoids shell=True and injection via file paths."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [13, 15],
+      "original": "with open(profile_path, \"rb\") as f:\n        return pickle.load(f)",
+      "updated": "with open(path, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n# reject pickle for untrusted data",
+      "fix_explanation": "Removed use of pickle.load on untrusted input; only JSON is accepted. Severity: critical (remote code execution). If pickle is required, require signed/trusted payloads or an allowlist."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [19],
+      "original": "query = f\"SELECT * FROM users WHERE email = '{email}'\"\n    return conn.execute(query).fetchone()",
+      "updated": "cur = conn.execute(\"SELECT * FROM users WHERE email = ?\", (email,))\n    return cur.fetchone()",
+      "fix_explanation": "Converted string-interpolated SQL to a parameterized query to prevent SQL injection. Added basic email validation. Severity: high."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [22, 23],
+      "original": "def fetch_internal_data(url):\n    return requests.get(url).text",
+      "updated": "parsed = requests.utils.urlparse(url)\n    if parsed.hostname not in _INTERNAL_URL_ALLOWLIST:\n        raise ValueError('disallowed host')\n    resp = requests.get(url, timeout=5.0)\n    resp.raise_for_status()\n    return resp.text",
+      "fix_explanation": "Added an allowlist and timeout to prevent SSRF and DoS. Severity: medium. Network calls are now validated and time-limited."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [25, 26],
+      "original": "def run_admin_task(task):\n    return eval(task)",
+      "updated": "_ADMIN_TASKS = { 'status': _admin_status, 'cleanup': _admin_cleanup }\ndef run_admin_task(task_name):\n    func = _ADMIN_TASKS.get(task_name)\n    if func is None:\n        raise KeyError('unknown admin task')\n    return func()",
+      "fix_explanation": "Removed eval() and implemented an allowlisted dispatcher for admin tasks. Severity: critical (arbitrary code execution). Only predefined tasks can run."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [28, 29],
+      "original": "def log_error(error, token):\n    print(f\"Error occurred: {error}, token={token}\")",
+      "updated": "def log_error(error, token=None):\n    redacted = _redact(token) if token else None\n    logger.error(\"Error occurred: %s, token=%s\", error, redacted)",
+      "fix_explanation": "Sensitive tokens are redacted before logging and logging uses the logging framework rather than printing to stdout. Severity: low (information disclosure)."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [31, 32],
+      "original": "def get_payment_token():\n    return \"sk_test_51N123456789SECRET\"",
+      "updated": "def get_payment_token():\n    if not PAYMENT_TOKEN_ENV:\n        raise EnvironmentError(\"payment token not configured\")\n    return PAYMENT_TOKEN_ENV",
+      "fix_explanation": "Removed hardcoded payment token; token is read from environment. Severity: critical. Production secrets must be injected at runtime or retrieved from a secrets manager."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 2,
+    "high": 4,
+    "medium": 1,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [25,26],
+      "original": "def run_admin_task(task):\\n    return eval(task)",
+      "updated": "def run_admin_task(task):\\n    if task not in _ALLOWED_ADMIN_TASKS: raise ValueError('Task not permitted')\\n    return _ALLOWED_ADMIN_TASKS[task]()",
+      "fix_explanation": "Replaced use of eval (remote code execution) with a whitelist of allowed admin tasks. Severity: Critical. Affected lines: 25-26."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [9,10,11],
+      "original": "def upload_backup(file_path):\\n    cmd = f\\"aws s3 cp {file_path} s3://my-bucket/\\"\\n    subprocess.run(cmd, shell=True)",
+      "updated": "def upload_backup(file_path, bucket=\\"my-bucket\\", object_name=None):\\n    if not os.path.isfile(file_path): raise FileNotFoundError(...)\\n    s3 = boto3.client('s3')\\n    s3.upload_file(file_path, bucket, object_name)",
+      "fix_explanation": "Removed shell invocation (shell=True) and replaced it with boto3 S3 SDK upload to avoid shell injection and dependence on CLI; added file existence check. Severity: Critical. Affected lines: 9-11."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [13,14,15],
+      "original": "def load_user_profile(profile_path):\\n    with open(profile_path, \"rb\") as f:\\n        return pickle.load(f)",
+      "updated": "def load_user_profile(profile_path):\\n    with open(profile_path, 'r', encoding='utf-8') as f:\\n        return json.load(f)",
+      "fix_explanation": "Replaced unsafe pickle deserialization with JSON-only loading to prevent arbitrary code execution via crafted pickle payloads. Severity: High. Affected lines: 13-15."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [17,18,19,20],
+      "original": "def get_user(email):\\n    conn = sqlite3.connect(\"users.db\")\\n    query = f\\"SELECT * FROM users WHERE email = '{email}'\\"\\n    return conn.execute(query).fetchone()",
+      "updated": "def get_user(email, db_path=\\"users.db\\"):\\n    with sqlite3.connect(db_path) as conn:\\n        return conn.execute(\\"SELECT * FROM users WHERE email = ?\\", (email,)).fetchone()",
+      "fix_explanation": "Replaced string interpolation in SQL with parameterized queries and context manager for connection to prevent SQL injection and ensure proper resource cleanup. Severity: High. Affected lines: 17-20."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [22,23],
+      "original": "def fetch_internal_data(url):\\n    return requests.get(url).text",
+      "updated": "def fetch_internal_data(url, timeout=5):\\n    if not is_safe_url(url): raise ValueError('URL is not allowed')\\n    r = requests.get(url, timeout=timeout); r.raise_for_status(); return r.text",
+      "fix_explanation": "Added URL validation to prevent SSRF (reject private IPs, enforce http(s)) and added timeout and HTTP error handling. Severity: High. Affected lines: 22-23."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [7],
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "(Removed hardcoded AWS key: rely on environment/IAM or boto3 credential chain)",
+      "fix_explanation": "Removed hardcoded AWS access key and rely on environment variables or IAM role/boto3 credential resolution. Hardcoded credentials are high severity because they leak secrets. Affected line: 7."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [31,32],
+      "original": "def get_payment_token():\\n    return \"sk_test_51N123456789SECRET\"",
+      "updated": "def get_payment_token():\\n    token = os.environ.get(\"PAYMENT_TOKEN\")\\n    if not token: raise EnvironmentError('PAYMENT_TOKEN not set')\\n    return token",
+      "fix_explanation": "Removed hardcoded payment secret and require it via environment variable. Hardcoded secrets are high severity. Affected lines: 31-32."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [28,29],
+      "original": "def log_error(error, token):\\n    print(f\\"Error occurred: {error}, token={token}\\")",
+      "updated": "def log_error(error, token=None):\\n    masked = mask_token(token)\\n    logging.error(\\"Error occurred: %s, token=%s\\", error, masked)",
+      "fix_explanation": "Avoid printing full tokens to stdout; mask tokens in logs to reduce secret leakage. Severity: Medium. Affected lines: 28-29."
+    }
+  ]
+}

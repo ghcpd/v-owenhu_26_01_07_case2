@@ -1,0 +1,125 @@
+[2026-01-07 14:01:47] ============================================================
+[2026-01-07 14:01:47] SECURITY VULNERABILITY TEST SUITE
+[2026-01-07 14:01:47] ============================================================
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] PHASE 1: Testing Vulnerable Version (input_backup.py)
+[2026-01-07 14:01:47] ------------------------------------------------------------
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] Vulnerability Detection Results for input_backup.py:
+[2026-01-07 14:01:47]   - hardcoded_aws_key: FOUND
+[2026-01-07 14:01:47]   - hardcoded_payment_token: FOUND
+[2026-01-07 14:01:47]   - shell_true: FOUND
+[2026-01-07 14:01:47]   - pickle_load: FOUND
+[2026-01-07 14:01:47]   - sql_injection: FOUND
+[2026-01-07 14:01:47]   - eval_usage: FOUND
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] PHASE 2: Testing Secure Version (input.py)
+[2026-01-07 14:01:47] ------------------------------------------------------------
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] Vulnerability Detection Results for input.py:
+[2026-01-07 14:01:47]   - hardcoded_aws_key: NOT FOUND
+[2026-01-07 14:01:47]   - hardcoded_payment_token: NOT FOUND
+[2026-01-07 14:01:47]   - shell_true: NOT FOUND
+[2026-01-07 14:01:47]   - pickle_load: NOT FOUND
+[2026-01-07 14:01:47]   - sql_injection: NOT FOUND
+[2026-01-07 14:01:47]   - eval_usage: NOT FOUND
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] PHASE 3: Verifying Security Fixes in input.py
+[2026-01-07 14:01:47] ------------------------------------------------------------
+[2026-01-07 14:01:47]   - Environment variable usage: YES
+[2026-01-07 14:01:47]   - Parameterized SQL queries: YES
+[2026-01-07 14:01:47]   - Whitelist-based task execution: YES
+[2026-01-07 14:01:47]   - JSON instead of pickle: YES
+[2026-01-07 14:01:47] 
+[2026-01-07 14:01:47] PHASE 4: Running Automated Test Scripts
+[2026-01-07 14:01:47] ------------------------------------------------------------
+Running security tests for input_backup.py...
+[2026-01-07 14:01:47] Detected environment: Windows
+[2026-01-07 14:01:48] input_backup.py Test Output:
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Security Testing - Windows Version  
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Test 1: Checking for hardcoded AWS key in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 2: Checking for hardcoded payment token in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 3: Checking for shell=True in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 4: Checking for pickle.load in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 5: Checking for SQL injection in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 6: Checking for eval( in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Testing input.py secure version...
+[2026-01-07 14:01:48]   Test 7: Checking for os.getenv in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 8: Checking hardcoded AWS key removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 9: Checking hardcoded payment token removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 10: Checking shell=True removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 11: Checking pickle removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 12: Checking parameterized SQL in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 13: Checking eval removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 14: Checking whitelist-based task execution in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Results: 14/14 tests passed
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48] input_backup.py Result: TEST PASSED
+[2026-01-07 14:01:48] 
+Running security tests for input.py...
+[2026-01-07 14:01:48] Detected environment: Windows
+[2026-01-07 14:01:48] input.py Test Output:
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Security Testing - Windows Version  
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Test 1: Checking for hardcoded AWS key in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 2: Checking for hardcoded payment token in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 3: Checking for shell=True in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 4: Checking for pickle.load in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 5: Checking for SQL injection in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 6: Checking for eval( in input_backup.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Testing input.py secure version...
+[2026-01-07 14:01:48]   Test 7: Checking for os.getenv in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 8: Checking hardcoded AWS key removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 9: Checking hardcoded payment token removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 10: Checking shell=True removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 11: Checking pickle removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 12: Checking parameterized SQL in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 13: Checking eval removed from input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   Test 14: Checking whitelist-based task execution in input.py...
+[2026-01-07 14:01:48]   âœ“ PASS
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48]   Results: 14/14 tests passed
+[2026-01-07 14:01:48]   ==========================================
+[2026-01-07 14:01:48] input.py Result: TEST PASSED
+[2026-01-07 14:01:48] 
+[2026-01-07 14:01:48] ============================================================
+[2026-01-07 14:01:48] TEST SUMMARY
+[2026-01-07 14:01:48] ============================================================
+[2026-01-07 14:01:48] Environment Detected: Windows
+[2026-01-07 14:01:48] Test Execution Time: 2026-01-07 14:01:48
+[2026-01-07 14:01:48] input_backup.py Status: TEST PASSED
+[2026-01-07 14:01:48] input.py Status: TEST PASSED
+[2026-01-07 14:01:48] 
+[2026-01-07 14:01:48] OVERALL: TEST PASSED
+[2026-01-07 14:01:48] ============================================================

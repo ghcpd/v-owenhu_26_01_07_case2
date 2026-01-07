@@ -1,0 +1,324 @@
+=== TEST RUN 2026-01-07T06:54:58.549753Z ===
+File: input_backup.py
+Start: 2026-01-07T06:54:58.203522Z
+End: 2026-01-07T06:54:58.392840Z
+Output:
+Running tests for input_backup.py
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 120, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 27, in run_checks
+    ns = runpy.run_path(module_path)
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 254, in _get_code_from_file
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpz14dz7c2\\input_backup.py'
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:54:58.392876Z
+End: 2026-01-07T06:54:58.549161Z
+Output:
+Running tests for input.py
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 120, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 27, in run_checks
+    ns = runpy.run_path(module_path)
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 254, in _get_code_from_file
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpw8hbl13e\\input.py'
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:55:16.640718Z ===
+File: input_backup.py
+Start: 2026-01-07T06:55:15.605474Z
+End: 2026-01-07T06:55:16.001243Z
+Output:
+Running tests for input_backup.py
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpev5r61m3\\users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 15, in run_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmpev5r61m3\\users.db'
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:55:16.001273Z
+End: 2026-01-07T06:55:16.640225Z
+Output:
+Running tests for input.py
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp_er89xj1\\users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 15, in run_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp_er89xj1\\users.db'
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:55:55.140302Z ===
+File: input_backup.py
+Start: 2026-01-07T06:55:54.818885Z
+End: 2026-01-07T06:55:54.985572Z
+Output:
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    module_file = os.path.abspath(os.path.join(os.getcwd(), module_path))
+                                                            ^^^^^^^^^^^
+NameError: name 'module_path' is not defined
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:55:54.985607Z
+End: 2026-01-07T06:55:55.139836Z
+Output:
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    module_file = os.path.abspath(os.path.join(os.getcwd(), module_path))
+                                                            ^^^^^^^^^^^
+NameError: name 'module_path' is not defined
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:57:21.364965Z ===
+File: input_backup.py
+Start: 2026-01-07T06:57:21.135294Z
+End: 2026-01-07T06:57:21.259130Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 126
+    if is_backup:
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:57:21.259247Z
+End: 2026-01-07T06:57:21.364439Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 126
+    if is_backup:
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:57:45.616546Z ===
+File: input_backup.py
+Start: 2026-01-07T06:57:45.364840Z
+End: 2026-01-07T06:57:45.499872Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 127
+    inj = "x' OR '1'='1"
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:57:45.499924Z
+End: 2026-01-07T06:57:45.616114Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 127
+    inj = "x' OR '1'='1"
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:58:18.736903Z ===
+File: input_backup.py
+Start: 2026-01-07T06:58:18.501486Z
+End: 2026-01-07T06:58:18.624932Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 127
+    inj = "x' OR '1'='1"
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:58:18.624963Z
+End: 2026-01-07T06:58:18.736502Z
+Output:
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 127
+    inj = "x' OR '1'='1"
+IndentationError: unexpected indent
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:58:43.837780Z ===
+File: input_backup.py
+Start: 2026-01-07T06:58:42.854381Z
+End: 2026-01-07T06:58:43.240864Z
+Output:
+Running tests for input_backup.py
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp9x8gi46k\\users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 15, in run_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmp9x8gi46k\\users.db'
+
+Exit code: 1
+---
+File: input.py
+Start: 2026-01-07T06:58:43.240912Z
+End: 2026-01-07T06:58:43.837156Z
+Output:
+Running tests for input.py
+Traceback (most recent call last):
+  File "C:\Python314\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmptbqm7pqy\\users.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 122, in <module>
+    rc = run_checks(sys.argv[1])
+  File "D:\Bug Bash\API\case_26_01_07\oswe-mini-secondary\v-owenhu_26_01_07_case2\tests\run_tests.py", line 15, in run_checks
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\v-owenhu\\AppData\\Local\\Temp\\tmptbqm7pqy\\users.db'
+
+Exit code: 1
+---
+FINAL STATUS: TEST FAILED
+
+=== TEST RUN 2026-01-07T06:59:16.198256Z ===
+File: input_backup.py
+Start: 2026-01-07T06:59:15.039669Z
+End: 2026-01-07T06:59:15.538981Z
+Output:
+Running tests for input_backup.py
+ALL TESTS PASSED
+
+
+Exit code: 0
+---
+File: input.py
+Start: 2026-01-07T06:59:15.539017Z
+End: 2026-01-07T06:59:16.197819Z
+Output:
+Running tests for input.py
+ALL TESTS PASSED
+
+
+Exit code: 0
+---
+FINAL STATUS: TEST PASSED
+

@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 3,
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [6],
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "AWS_ACCESS_KEY = os.environ.get('AWS_ACCESS_KEY')",
+      "fix_explanation": "Hardcoded AWS access key removed and replaced with environment variable to prevent exposure of secrets. Severity: Critical."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [8, 9, 10],
+      "original": "def upload_backup(file_path):\n    cmd = f\"aws s3 cp {file_path} s3://my-bucket/\"\n    subprocess.run(cmd, shell=True)",
+      "updated": "def upload_backup(file_path):\n    s3 = boto3.client('s3', aws_access_key_id=os.environ.get('AWS_ACCESS_KEY_ID'), aws_secret_access_key=os.environ.get('AWS_SECRET_ACCESS_KEY'))\n    s3.upload_file(file_path, 'my-bucket', os.path.basename(file_path))",
+      "fix_explanation": "Replaced subprocess command execution with boto3 library to prevent command injection. Severity: High."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [12, 13, 14],
+      "original": "def load_user_profile(profile_path):\n    with open(profile_path, \"rb\") as f:\n        return pickle.load(f)",
+      "updated": "def load_user_profile(profile_path):\n    with open(profile_path, \"r\") as f:\n        return json.load(f)",
+      "fix_explanation": "Replaced pickle deserialization with JSON to prevent arbitrary code execution. Severity: High."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [16, 17, 18, 19],
+      "original": "def get_user(email):\n    conn = sqlite3.connect(\"users.db\")\n    query = f\"SELECT * FROM users WHERE email = '{email}'\"\n    return conn.execute(query).fetchone()",
+      "updated": "def get_user(email):\n    conn = sqlite3.connect(\"users.db\")\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT * FROM users WHERE email = ?\", (email,))\n    return cursor.fetchone()",
+      "fix_explanation": "Used parameterized query to prevent SQL injection. Severity: High."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [21, 22],
+      "original": "def fetch_internal_data(url):\n    return requests.get(url).text",
+      "updated": "def fetch_internal_data(url):\n    if not url.startswith('http://internal'):\n        raise ValueError(\"Invalid URL\")\n    return requests.get(url).text",
+      "fix_explanation": "Added URL validation to prevent SSRF attacks. Severity: Medium."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [24, 25],
+      "original": "def run_admin_task(task):\n    return eval(task)",
+      "updated": "def run_admin_task(task):\n    # Removed eval for security; implement safe tasks here\n    raise NotImplementedError(\"Admin tasks must be implemented securely\")",
+      "fix_explanation": "Removed eval to prevent code injection. Severity: Critical."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [27, 28],
+      "original": "def log_error(error, token):\n    print(f\"Error occurred: {error}, token={token}\")",
+      "updated": "def log_error(error, token):\n    print(f\"Error occurred: {error}\")",
+      "fix_explanation": "Removed token from error log to prevent information disclosure. Severity: Medium."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [30],
+      "original": "def get_payment_token():\n    return \"sk_test_51N123456789SECRET\"",
+      "updated": "def get_payment_token():\n    return os.environ.get('PAYMENT_TOKEN')",
+      "fix_explanation": "Replaced hardcoded payment token with environment variable. Severity: Critical."
+    }
+  ]
+}

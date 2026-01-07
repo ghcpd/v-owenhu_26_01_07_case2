@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "total_vulnerabilities": 9,
+    "critical": 4,
+    "high": 1,
+    "medium": 3,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [7],
+      "original": "AWS_ACCESS_KEY = \"AKIA_TEST_SECRET_123456\"",
+      "updated": "AWS_ACCESS_KEY = os.environ.get(\"AWS_ACCESS_KEY\")",
+      "fix_explanation": "Hardcoded AWS credentials found and removed. Severity: critical. Storing credentials in source code can leak secrets; replaced with environment-driven secret retrieval and warnings when not set."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [31,32],
+      "original": "def get_payment_token():\n    return \"sk_test_51N123456789SECRET\"",
+      "updated": "def get_payment_token() -> str:\n    token = PAYMENT_TOKEN\n    if not token:\n        raise RuntimeError(\"Payment token is not configured\")\n    return token",
+      "fix_explanation": "Hardcoded payment token present; severity: critical. Replaced with environment-supplied token and explicit error if missing to avoid embedding credentials."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [9,10,11],
+      "original": "def upload_backup(file_path):\n    cmd = f\"aws s3 cp {file_path} s3://my-bucket/\"\n    subprocess.run(cmd, shell=True)",
+      "updated": "def upload_backup(file_path: str, bucket: str = \"my-bucket\"):\n    s3 = boto3.client('s3')\n    s3.upload_file(file_path, bucket, key)",
+      "fix_explanation": "Command injection via shell=True; severity: critical. Removed shell invocation and use boto3 S3 client to upload files safely, validating paths and handling exceptions."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [13,14,15],
+      "original": "def load_user_profile(profile_path):\n    with open(profile_path, \"rb\") as f:\n        return pickle.load(f)",
+      "updated": "def load_user_profile(profile_path: str):\n    with open(profile_path, 'r', encoding='utf-8') as f:\n        data = json.load(f)\n    if not isinstance(data, dict):\n        raise ValueError(\"Invalid profile format\")\n    return data",
+      "fix_explanation": "Unsafe pickle deserialization leads to arbitrary code execution; severity: critical. Replaced with JSON deserialization and validation; pickle loading is disallowed to prevent untrusted code execution."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [17,18,19,20],
+      "original": "def get_user(email):\n    conn = sqlite3.connect(\"users.db\")\n    query = f\"SELECT * FROM users WHERE email = '{email}'\"\n    return conn.execute(query).fetchone()",
+      "updated": "def get_user(email: str):\n    conn = sqlite3.connect(\"users.db\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM users WHERE email = ?\", (email,))\n    row = cur.fetchone()\n    conn.close()\n    return row",
+      "fix_explanation": "SQL injection via f-string; severity: high. Switched to parameterized queries and ensured connections are closed to prevent injection and resource leaks."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [22,23],
+      "original": "def fetch_internal_data(url):\n    return requests.get(url).text",
+      "updated": "def fetch_internal_data(url: str, timeout: float = 5.0) -> str:\n    parsed = urlparse(url)\n    if parsed.scheme not in ('http','https'):\n        raise ValueError(\"Unsupported URL scheme\")\n    if _is_private_host(parsed.hostname):\n        raise ValueError(\"Access to private or loopback addresses is not allowed\")\n    resp = requests.get(url, timeout=timeout)\n    resp.raise_for_status()\n    return resp.text",
+      "fix_explanation": "Potential SSRF and DoS (no timeout); severity: medium. Added URL scheme validation, private/loopback host restrictions, timeout, and error handling to reduce SSRF and DoS risks."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [25,26],
+      "original": "def run_admin_task(task):\n    return eval(task)",
+      "updated": "# Use an allow-list for admin tasks\n_ALLOWED_ADMIN_TASKS = {'status': lambda: {'status':'ok'}}\ndef run_admin_task(task: str):\n    if task not in _ALLOWED_ADMIN_TASKS:\n        raise ValueError(\"Task not allowed\")\n    return _ALLOWED_ADMIN_TASKS[task]()",
+      "fix_explanation": "Arbitrary code execution via eval; severity: critical. Replaced eval with an allow-listed task dispatcher that only runs known safe tasks."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [28,29],
+      "original": "def log_error(error, token):\n    print(f\"Error occurred: {error}, token={token}\")",
+      "updated": "def log_error(error: str, token: Optional[str] = None):\n    safe_token = _redact_token(token)\n    logger.error(\"Error occurred: %s, token=%s\", error, safe_token)",
+      "fix_explanation": "Sensitive tokens printed in logs; severity: medium. Replaced print with structured logging and token redaction to avoid leaking secrets."
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [17,20],
+      "original": "conn = sqlite3.connect(\"users.db\")\n    return conn.execute(query).fetchone()",
+      "updated": "conn = sqlite3.connect(\"users.db\")\n    try:\n        cur = conn.cursor()\n        cur.execute(\"SELECT * FROM users WHERE email = ?\", (email,))\n        row = cur.fetchone()\n        return row\n    finally:\n        conn.close()",
+      "fix_explanation": "Database connection was not properly closed; severity: low. Updated to ensure connections are closed in a finally block."
+    }
+  ]
+}
